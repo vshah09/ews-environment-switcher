@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0e0e10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  .popup {
+    background: #18181c;
+    border: 1px solid #2a2a30;
+    border-radius: 16px;
+    padding: 28px 24px 24px;
+    width: 220px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.03) inset;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .popup::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  }
+
+  .popup-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #555560;
+    margin-bottom: 14px;
+    padding-left: 2px;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  button {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #2a2a32;
+    border-radius: 10px;
+    background: #202026;
+    color: #c8c8d4;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.18s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  button .flag { font-size: 18px; line-height: 1; flex-shrink: 0; }
+  button .label { flex: 1; }
+  button .arrow { color: #3a3a44; font-size: 12px; transition: transform 0.18s ease, color 0.18s ease; }
+
+  button:hover {
+    background: #28282f;
+    border-color: #3f3f50;
+    color: #f0f0f8;
+    transform: translateX(2px);
+  }
+  button:hover .arrow { transform: translateX(3px); color: #7070a0; }
+  button:active { transform: translateX(1px) scale(0.985); background: #222228; }
+
+  button[data-env="us"]:hover { border-color: #4a5580; }
+  button[data-env="us"]:hover .flag { filter: drop-shadow(0 0 6px rgba(100,130,220,0.5)); }
+  button[data-env="ca"]:hover { border-color: #803030; }
+  button[data-env="ca"]:hover .flag { filter: drop-shadow(0 0 6px rgba(200,60,60,0.5)); }
+  button[data-env="mx"]:hover { border-color: #306040; }
+  button[data-env="mx"]:hover .flag { filter: drop-shadow(0 0 6px rgba(50,180,80,0.5)); }
+  button[data-env="central"]:hover { border-color: #7a6020; }
+  button[data-env="central"]:hover .flag { filter: drop-shadow(0 0 6px rgba(220,180,60,0.5)); }
+
+  button.active { background: #24242c; border-color: #5a5a80; color: #e8e8f8; }
+  button.active .arrow { color: #9090c0; }
+</style>
+</head>
+<body>
+<div class="popup">
+  <div class="popup-label">Select region</div>
+  <div class="btn-group">
+    <button data-env="us">
+      <span class="flag">🇺🇸</span>
+      <span class="label">USA</span>
+      <span class="arrow">›</span>
+    </button>
+    <button data-env="ca">
+      <span class="flag">🇨🇦</span>
+      <span class="label">Canada</span>
+      <span class="arrow">›</span>
+    </button>
+    <button data-env="mx">
+      <span class="flag">🇲🇽</span>
+      <span class="label">Mexico</span>
+      <span class="arrow">›</span>
+    </button>
+    <button data-env="central">
+      <span class="flag">🌎</span>
+      <span class="label">Central</span>
+      <span class="arrow">›</span>
+    </button>
+  </div>
+</div>
+<script src="popup.js"></script>
+<script>
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
