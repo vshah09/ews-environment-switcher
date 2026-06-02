@@ -25,9 +25,9 @@
       "suggested_key": { "default": "Alt+3" },
       "description": "Switch to Mexico"
     },
-    "switch-central": {
+    "_execute_action": {
       "suggested_key": { "default": "Alt+4" },
-      "description": "Switch to Central"
+      "description": "Open EWS Switcher"
     }
   }
 }

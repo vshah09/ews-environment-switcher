@@ -74,6 +74,19 @@
 
   button .flag { font-size: 18px; line-height: 1; flex-shrink: 0; }
   button .label { flex: 1; }
+  button .key {
+    font-family: 'DM Sans', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #44444e;
+    background: #141418;
+    border: 1px solid #2e2e38;
+    border-radius: 4px;
+    padding: 1px 5px;
+    flex-shrink: 0;
+    transition: color 0.18s ease, border-color 0.18s ease;
+  }
+  button:hover .key { color: #7070a0; border-color: #4a4a60; }
   button .arrow { color: #3a3a44; font-size: 12px; transition: transform 0.18s ease, color 0.18s ease; }
 
   button:hover {
@@ -105,21 +118,50 @@
     <button data-env="us">
       <span class="flag">🇺🇸</span>
       <span class="label">USA</span>
+      <span class="key">1</span>
       <span class="arrow">›</span>
     </button>
     <button data-env="ca">
       <span class="flag">🇨🇦</span>
       <span class="label">Canada</span>
+      <span class="key">2</span>
       <span class="arrow">›</span>
     </button>
     <button data-env="mx">
       <span class="flag">🇲🇽</span>
       <span class="label">Mexico</span>
+      <span class="key">3</span>
       <span class="arrow">›</span>
     </button>
     <button data-env="central">
       <span class="flag">🌎</span>
       <span class="label">Central</span>
+      <span class="key">4</span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button data-env="usa.com18">
+      <span class="flag">🇺🇸</span>
+      <span class="label">USA18</span>
+      <span class="key">5</span>
+      <span class="arrow">›</span>
+    </button>
+    <button data-env="canada.com18">
+      <span class="flag">🇨🇦</span>
+      <span class="label">Canada18</span>
+      <span class="key">6</span>
+      <span class="arrow">›</span>
+    </button>
+    <button data-env="mexico.com18">
+      <span class="flag">🇲🇽</span>
+      <span class="label">Mexico18</span>
+      <span class="key">7</span>
+      <span class="arrow">›</span>
+    </button>
+    <button data-env="central.com18">
+      <span class="flag">🌎</span>
+      <span class="label">Central18</span>
+      <span class="key">8</span>
       <span class="arrow">›</span>
     </button>
   </div>
